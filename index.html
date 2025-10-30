@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Vendas Mantecorp</title>
+    <style>
+        /* --- Configurações Gerais --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            background: linear-gradient(90deg, hsla(271, 57%, 51%, 1) 0%, hsla(20, 94%, 55%, 1) 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid #ff6a00;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* --- Navegação por Ícones --- */
+        #product-nav {
+            background-color: #ffffff;
+            padding: 15px 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        #product-nav a {
+            display: inline-flex; 
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            font-size: 1.05em;
+            font-weight: 500;
+            text-decoration: none;
+            color: #333;
+            background-color: #f4f7f6;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            cursor: pointer;
+            line-height: 1.3;
+        }
+        
+        @keyframes subtleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        #product-nav a span {
+            font-size: 1.5em;
+            line-height: 1;
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
+
+        #product-nav a:hover, #product-nav a.active {
+            transform: translateY(-2px);
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #product-nav a.all-link {
+            font-size: 1em;
+            font-weight: bold;
+            color: #00796b;
+            background-color: #e0f2f1;
+            border-color: #b2dfdb;
+        }
+        
+        #product-nav a.all-link:hover, #product-nav a.all-link.active {
+            background-color: #b2dfdb;
+            color: #004d40;
+            transform: translateY(-2px);
+        }
+
+        #product-nav a.price-link {
+            font-size: 1em;
+            font-weight: bold;
+            color: #1b5e20; /* Dark Green */
+            background-color: #e8f5e9; /* Light Green */
+            border-color: #c8e6c9;
+        }
+        
+        #product-nav a.price-link:hover, #product-nav a.price-link.active {
+            background-color: #c8e6c9;
+            color: #003300;
+            transform: translateY(-2px);
+        }
+
+
+        /* --- Layout Principal (Grid Responsivo) --- */
+        main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            padding: 25px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Card de Produto --- */
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            animation: cardFadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Atrasos escalonados */
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        .product-card:nth-child(5) { animation-delay: 0.4s; }
+        .product-card:nth-child(6) { animation-delay: 0.5s; }
+        .product-card:nth-child(7) { animation-delay: 0.6s; }
+        .product-card:nth-child(8) { animation-delay: 0.7s; }
+        .product-card:nth-child(9) { animation-delay: 0.8s; }
+        .product-card:nth-child(10) { animation-delay: 0.9s; }
+
+
+        .product-card.fading-out {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        .product-card.fading-in {
+            opacity: 0;
+            animation: cardFadeIn 0.4s ease-out forwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-card h2 {
+            margin: 0;
+            padding: 20px 25px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-card h2 span {
+            font-size: 1.4em;
+            margin-right: 15px;
+        }
+
+        /* --- Seções do Card --- */
+        .card-section {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-card > .card-section:last-child {
+            border-bottom: none;
+        }
+
+        .card-section h3 {
+            display: flex;
+            align-items: center;
+            font-size: 1.15em;
+            color: #1a237e;
+            margin: 0 0 15px 0;
+        }
+
+        .card-section h3 span {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        /* --- Estilos de Conteúdo (Listas, etc.) --- */
+        p, ul {
+            margin: 0;
+            padding-left: 0;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+        }
+
+        ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #00796b;
+        }
+        
+        ul.nested-list {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        
+        ul.nested-list li::before {
+            content: '•';
+            color: #555;
+            font-size: 1em;
+            top: 1px;
+        }
+
+        /* --- Listas de Pontos-Chave --- */
+        ul.key-points li {
+            padding-left: 35px;
+            margin-bottom: 18px;
+        }
+
+        ul.key-points li::before {
+            content: '🌟';
+            position: absolute;
+            left: 0;
+            top: 0px;
+            font-size: 1.3em;
+            color: transparent;
+            text-shadow: 0 0 0 #ffc107;
+        }
+        
+        ul.key-points li strong {
+            display: block;
+            color: #0d47a1;
+            font-size: 1.05em;
+        }
+        
+        ul.key-points li .argument {
+            font-style: italic;
+            color: #455a64;
+            padding-left: 10px;
+            border-left: 3px solid #b3e5fc;
+            margin-top: 5px;
+        }
+        
+        /* --- Lista de Preços --- */
+        ul.price-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        ul.price-list li {
+            padding-left: 0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        ul.price-list li::before {
+            content: none;
+        }
+        
+        ul.price-list li span {
+            font-size: 1.5em;
+            margin-right: 12px;
+            line-height: 1;
+        }
+        
+        .price-note {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            padding-left: 5px;
+        }
+
+
+        /* --- Temas de Cor por Produto --- */
+        
+        #muscular h2 { background-color: #ffebee; color: #c62828; }
+        #muscular .card-section h3 { color: #c62828; }
+        #muscular ul li::before { color: #c62828; }
+        #muscular ul.key-points li strong { color: #c62828; }
+
+        #cal h2 { background-color: #e3f2fd; color: #0d47a1; }
+        #cal .card-section h3 { color: #0d47a1; }
+        #cal ul li::before { color: #0d47a1; }
+        #cal ul.key-points li strong { color: #0d47a1; }
+
+        #d3 h2 { background-color: #fff3e0; color: #e65100; }
+        #d3 .card-section h3 { color: #e65100; }
+        #d3 ul li::before { color: #e65100; }
+        #d3 ul.key-points li strong { color: #e65100; }
+        
+        #descon h2 { background-color: #e0f7fa; color: #006064; }
+        #descon .card-section h3 { color: #006064; }
+        #descon ul li::before { color: #006064; }
+        #descon ul.key-points li strong { color: #006064; }
+        #descon ul.key-points li .argument { border-left-color: #80deea; }
+
+        #alivium-infantil h2 { background-color: #e0f2f1; color: #004d40; }
+        #alivium-infantil .card-section h3 { color: #004d40; }
+        #alivium-infantil ul li::before { color: #004d40; }
+        #alivium-infantil ul.key-points li strong { color: #004d40; }
+        
+        #alivium-adulto h2 { background-color: #ffebee; color: #c62828; }
+        #alivium-adulto .card-section h3 { color: #c62828; }
+        #alivium-adulto ul li::before { color: #c62828; }
+        #alivium-adulto ul.key-points li strong { color: #c62828; }
+
+        /* --- (NOVOS TEMAS) Lisador --- */
+        #lisador-tripla h2 { background-color: #fff3e0; color: #e65100; }
+        #lisador-tripla .card-section h3 { color: #e65100; }
+        #lisador-tripla ul li::before { color: #e65100; }
+        #lisador-tripla ul.key-points li strong { color: #e65100; }
+
+        #lisador-dip h2 { background-color: #ffebee; color: #c62828; }
+        #lisador-dip .card-section h3 { color: #c62828; }
+        #lisador-dip ul li::before { color: #c62828; }
+        #lisador-dip ul.key-points li strong { color: #c62828; }
+
+        #lisador-colica h2 { background-color: #fff8e1; color: #f57f17; }
+        #lisador-colica .card-section h3 { color: #f57f17; }
+        #lisador-colica ul li::before { color: #f57f17; }
+        #lisador-colica ul.key-points li strong { color: #f57f17; }
+        
+        #lisador-muscular h2 { background-color: #ede7f6; color: #4527a0; }
+        #lisador-muscular .card-section h3 { color: #4527a0; }
+        #lisador-muscular ul li::before { color: #4527a0; }
+        #lisador-muscular ul.key-points li strong { color: #4527a0; }
+
+
+        #price-summary h2 {
+            background-color: #e8f5e9; /* Light Green */
+            color: #1b5e20; /* Dark Green */
+        }
+        #price-summary .card-section h3 {
+            color: #1a237e; /* Cor padrão do H3 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manual de Vendas Mantecorp</h1>
+    </header>
+
+    <nav id="product-nav">
+        <a class="all-link active" data-id="all" onclick="showProduct('all')">Mostrar Todos</a>
+        <a data-id="muscular" onclick="showProduct('muscular')"><span>💪</span> Addera + Muscular</a>
+        <a data-id="cal" onclick="showProduct('cal')"><span>🦴</span> Addera Cal</a>
+        <a data-id="d3" onclick="showProduct('d3')"><span>☀️</span> Addera D3</a>
+        <a data-id="descon" onclick="showProduct('descon')"><span>🌬️</span> Descon</a>
+        <a data-id="alivium-infantil" onclick="showProduct('alivium-infantil')"><span>👶</span> Alivium Infantil</a>
+        <a data-id="alivium-adulto" onclick="showProduct('alivium-adulto')"><span>💊</span> Alivium Adulto</a>
+        <a data-id="lisador-tripla" onclick="showProduct('lisador-tripla')"><span>A3</span> Lisador (Tripla)</a>
+        <a data-id="lisador-dip" onclick="showProduct('lisador-dip')"><span>💧</span> Lisador Dip (1g)</a>
+        <a data-id="lisador-colica" onclick="showProduct('lisador-colica')"><span>🌀</span> Lisador Cólica</a>
+        <a data-id="lisador-muscular" onclick="showProduct('lisador-muscular')"><span>🏃</span> Lisador Muscular</a>
+        
+        <a class="price-link" data-id="price" onclick="showProduct('price')"><span>💰</span> Resumo de Preços</a>
+    </nav>
+
+    <main>
+        
+        <section class="product-card" id="muscular">
+            <h2><span>💪</span> Addera + Muscular (com HMB)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Suplemento alimentar que possui em sua formulação o metabólito **HMB** (hidroximetilbutirato) e **2.000 UI de Vitamina D**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Pó:** Caixas com 30 sachês. Sabor maçã verde.</li>
+                    <li>**Comprimidos:** Frascos com 60 comprimidos revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>🛍️</span> **Pó (30 sachês):** ~ R$ 295,50 (Drogasil)</li>
+                    <li><span>💊</span> **Comprimidos (60 cpr):** ~ R$ 295,50 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Auxilia no **funcionamento muscular** e na **redução da degradação do músculo**.</li>
+                    <li>Ideal para dois públicos-alvo:
+                        <ul class="nested-list">
+                            <li>**Reconstrução (30+):** Consumidor que busca ganho de massa muscular e recuperação pós-exercício.</li>
+                            <li>**Preservação (50+):** Pacientes com **sarcopenia** (perda de massa muscular), visando recuperar a perda e frear o progresso.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Pó:** 1 sachê ao dia.</li>
+                    <li>**Comprimidos:** 2 comprimidos ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Extima (Apsen)</li>
+                    <li>Progress (Aché)</li>
+                    <li>Sarcopen (Biolab)</li>
+                    <li>Sarcoplex (Biolab)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>EXCLUSIVO: ÚNICA APRESENTAÇÃO EM COMPRIMIDOS</strong>
+                        É o único produto do segmento disponível em comprimidos, uma **apresentação exclusiva no mercado**. Ideal para pacientes com aversão a sachês.
+                    </li>
+                    <li>
+                        <strong>O PODER DO HMB (3g)</strong>
+                        Addera + Muscular entrega **3g de HMB**, o **metabólito ativo da Leucina**. Os concorrentes (Extima, Progress, Sarcopen) entregam apenas **Leucina (840mg)**, que é **insuficiente**.
+                        <div class="argument">
+                            **Argumento:** Seria preciso consumir mais de 600g de proteína (ou 60g de Leucina) para produzir os 3g de HMB que Addera + Muscular entrega pronto.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>DOSE SUPERIOR DE VITAMINA D</strong>
+                        Possui **2.000 UI de Vitamina D**, que auxilia no funcionamento muscular. Concorrentes como Extima, Progress e Sarcopen possuem apenas 200 UI.
+                    </li>
+                    <li>
+                        <strong>COMPROVAÇÃO CIENTÍFICA</strong>
+                        Estudos mostram que a **suplementação combinada de HMB de cálcio com Vitamina D3** pode fornecer uma proteção exclusiva para a população mais idosa na manutenção da força, qualidade e função muscular.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="cal">
+            <h2><span>🦴</span> Addera Cal</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Suplemento alimentar com formulação completa para a saúde óssea: **Cálcio Citrato Malato (CCM)**, **Vitamina D** (1.000 ou 2.000 UI), **Vitamina K2** e **Magnésio**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Addera Cal 1.000 UI:** Embalagens com 30 ou 60 comprimidos revestidos.</li>
+                    <li>**Addera Cal 2.000 UI:** Embalagens com 30 ou 60 comprimidos revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <p>Valores encontrados online:</p>
+                <br>
+                <ul class="price-list">
+                    <li><span>💊</span> **1.000 UI (30 cpr):** ~ R$ 83,66 (Drogasil)</li>
+                    <li><span>💊</span> **2.000 UI (30 cpr):** ~ R$ 92,30 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Ideal para pacientes que necessitam de suplementação de cálcio em quadros de **osteoporose/osteopenia**.</li>
+                    <li>Indicado para situações em que a ingestão de cálcio e outros nutrientes (Vit D, K2, Magnésio) não é adequada.</li>
+                    <li>Auxilia na **formação e manutenção de ossos e dentes** e no funcionamento muscular.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Addera Cal 1.000 UI:** Ingerir 1 comprimido ao dia.</li>
+                    <li>**Addera Cal 2.000 UI:** Ingerir 1 comprimido ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Fixare (EMS)</li>
+                    <li>Prosso (Eurofarma)</li>
+                    <li>Os-Cal (Sanofi)</li>
+                    <li>Linha Caldê (Marjan)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>A FÓRMULA 4-EM-1 (O TIME PERFEITO)</strong>
+                        Addera Cal tem a fórmula mais completa, entregando os 4 componentes essenciais para o osso:
+                        <ul class="nested-list">
+                            <li>**Cálcio (CCM):** O "Tijolo".</li>
+                            <li>**Vitamina D:** O "Portal" (aumenta a absorção).</li>
+                            <li>**Vitamina K2:** O "Transporte" (tira o cálcio da circulação e leva ao osso).</li>
+                            <li>**Magnésio:** O "Cimento" (ajuda na **fixação** do cálcio).</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>CÁLCIO SUPERIOR (CCM vs. Carbonato)</strong>
+                        Utiliza **Cálcio Citrato Malato (CCM)**, a forma superior de cálcio.
+                        <div class="argument">
+                            **Argumento vs. Os-Cal/Caldê:** O CCM **não depende de acidez** estomacal, causa **menos constipação**, pode ser tomado a **qualquer hora** e **não aumenta o risco de pedra nos rins**.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>SUPERIOR AOS CONCORRENTES COM CCM</strong>
+                        <ul class="nested-list">
+                            <li>**vs. Fixare:** Fixare tem apenas 200 UI de Vit D. Addera Cal oferece **1.000 UI ou 2.000 UI**.</li>
+                            <li>**vs. Prosso:** Prosso tem apenas 100 UI de Vit D e **não contém Vitamina K2 nem Magnésio**. Addera Cal é a fórmula completa.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>TECNOLOGIA OPADRY II</strong>
+                        Revestimento que torna o comprimido **mais liso e fácil de deglutir**, aumentando a adesão de pacientes idosos.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="d3">
+            <h2><span>☀️</span> Addera D3 (Vitamina D Isolada)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>**A marca líder de Vitamina D no Brasil**. Medicamento à base de Colecalciferol (Vitamina D3), a primeira vitamina D isolada lançada no país.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <p>O **portfólio mais completo do mercado**:</p>
+                <br>
+                <strong>Gotas:</strong>
+                <ul class="nested-list">
+                    <li>132 UI/gota, 400 UI/gota, 600 UI/gota, 1.000 UI/gota.</li>
+                </ul>
+                <br>
+                <strong>Comprimidos/Cápsulas:</strong>
+                <ul class="nested-list">
+                    <li>1.000 UI, 2.000 UI, 5.000 UI, 7.000 UI, 10.000 UI, e 50.000 UI.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <p>Valores com desconto (principais SKUs):</p>
+                <br>
+                <ul class="price-list">
+                    <li><span>💊</span> **7.000 UI (30 cáps):** ~ R$ 138,54 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Prevenção e tratamento auxiliar na **desmineralização óssea** (ex: osteoporose).</li>
+                    <li>Prevenção de **quedas e fraturas em idosos** com deficiência de Vitamina D.</li>
+                    <li>Suplementação em dietas restritivas e inadequadas.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <p>Flexibilidade total para Ataque ou Manutenção:</p>
+                <br>
+                <strong>Doses de Manutenção:</strong>
+                <ul class="nested-list">
+                    <li>1.000, 2.000 ou 5.000 UI: 1 cpr/cápsula **ao dia**.</li>
+                    <li>7.000 ou 10.000 UI: 1 cpr/cápsula **por semana**.</li>
+                </ul>
+                <br>
+                <strong>Doses de Ataque (Correção):</strong>
+                <ul class="nested-list">
+                    <li>7.000 UI: 1 cpr **ao dia** (por 6-8 semanas).</li>
+                    <li>50.000 UI: 1 cpr/cápsula **por semana** (por 6-8 semanas).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Dprev (Myralis)</li>
+                    <li>Doss (Biolab)</li>
+                    <li>Sany D (Aché)</li>
+                    <li>Depura (Sanofi)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>A MARCA LÍDER E Nº1</strong>
+                        Addera D3 é a **primeira Vitamina D isolada do Brasil**, **líder de mercado** e a **marca mais prescrita pelos médicos**. "Addera" é sinônimo de Vitamina D.
+                    </li>
+                    <li>
+                        <strong>O PORTFÓLIO MAIS COMPLETO DO MERCADO</strong>
+                        Nenhum concorrente tem a amplitude de doses de Addera.
+                        <div class="argument">
+                            **Argumento:** Permite ao médico tratar **todos os perfis de pacientes** com a mesma marca: Manutenção diária/semanal, Ataque diário/semanal, e Pacientes Especiais.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>QUALIDADE NAS GOTAS</strong>
+                        A apresentação em gotas é **sem corante, sem açúcar e sem sabor**, ideal para pacientes com restrições ou uso pediátrico.
+                    </li>
+                    <li>
+                        <strong>FOCO EM ADESÃO</strong>
+                        Oferece **Packs Econômicos** (Leve 90 Pague 60) nas apresentações de maior giro (7.000 UI e 50.000 UI), garantindo a adesão ao tratamento.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="descon">
+            <h2><span>🌬️</span> Descon</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Formulação</h3>
+                <p>Descon é um medicamento para o **alívio rápido dos sintomas da Congestão Nasal**, com **início de ação a partir de 15 minutos**.</p>
+                <p style="margin-top: 10px;">Possui dupla-ação (descongestionante e antialérgica), com ação vasoconstritora, reduzindo edema e secreções nasais.</p>
+                <br>
+                <p><strong>Formulação (base Xarope/Gotas):</strong></p>
+                <ul class="nested-list">
+                    <li>
+                        <strong>Cloridrato de Fenilefrina (5mg/5mL ou 1mg/ml):</strong> Um descongestionante nasal (Simpaticomimético). É um agonista seletivo do receptor α1 adrenérgico que age diminuindo o calibre dos vasos sanguíneos, resultando em vasoconstrição e reduzindo a congestão nasal. Sua ação pode causar um aumento na pressão arterial.
+                    </li>
+                    <li>
+                        <strong>Maleato de Bronfeniramina (2mg/5mL ou 0,4mg/ml):</strong> Um componente antialérgico, sendo um anti-histamínico de 1ª geração. Reduz a secreção e o inchaço das vias respiratórias e apresenta um efeito anticolinérgico que atua na redução da produção de muco. Por bloquear a acetilcolina, pode causar efeitos como boca seca e taquicardia.
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⏳</span> Linha do Tempo</h3>
+                <ul>
+                    <li><strong>A.2005:</strong> Lançamento de Descon como medicamento tarjado (Sanofi).</li>
+                    <li><strong>2005:</strong> Relançamento como OTC pela Farmasa.</li>
+                    <li><strong>2009:</strong> Extensão de linha (Descon Rinus).</li>
+                    <li><strong>2013:</strong> Descontinuação.</li>
+                    <li><strong>2023:</strong> Lançamento do Novo Descon (Mantecorp Farmasa).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>Descon 0,4mg/ml + 1mg/ml Sabor Uva Xarope 120ml.</li>
+                    <li>Descon Solução Gotas Sabor Uva 20ml.</li>
+                    <li>Descon 12mg + 15mg 12 Comprimidos Revestidos.</li>
+                    <li>Descon 12mg Blister 4 Comprimidos Revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>🍾</span> **Xarope (120ml):** ~ R$ 21,73 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20ml):** ~ R$ 16,39 (Drogal)</li>
+                    <li><span>💊</span> **Comprimidos (12 cpr):** ~ R$ 27,33 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Alivia os sintomas de: <strong>Rinite e Sinusite, Congestão Nasal, Gripes e Resfriados</strong>.</li>
+                    <li>Uso adulto e pediátrico <strong>acima de 2 anos</strong>.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                
+                <p><strong>Gotas (Crianças acima de 2 anos):</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li>Duas gotas por kg de peso (como dose diária total), dividida em três vezes ao dia.</li>
+                    <li>(1mL = 20 gotas).</li>
+                    <li>Dosagem máxima diária limitada a 60 gotas.</li>
+                </ul>
+
+                <p><strong>Xarope:</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li><strong>Crianças acima de 2 anos:</strong> ¼ a ½ copo dosador, 4x ao dia (2,5mL a 5mL).</li>
+                    <li><strong>Adultos:</strong> 1 a 1 ½ copos dosadores, 3 a 4 vezes ao dia (10mL a 15mL).</li>
+                </ul>
+
+                <p><strong>Comprimido:</strong></p>
+                <ul class="nested-list">
+                    <li>1 comprimido pela manhã e 1 comprimido à noite.</li>
+                    <li>Dosagem máxima diária limitada a 2 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Concorrente Direto:</strong></p>
+                <ul class="nested-list">
+                    <li><strong>Decongex Plus (Laboratório: Aché):</strong> Disponível em comprimidos, xarope e solução oral (gotas). (É um produto de destaque, com 84.112 prescrições RX).</li>
+                </ul>
+                <br>
+                <p><strong>Concorrentes Indiretos:</strong></p>
+                <ul class="nested-list">
+                    <li><strong>Analgésicos (Tylenol, Novalgina):</strong> Tratam a febre e a dor, mas não a congestão.</li>
+                    <li><strong>Anti-histamínicos Modernos (Claritin):</strong> Focam na alergia (coriza), sem descongestionar.</li>
+                    <li><strong>Outras Fórmulas (Benegrip):</strong> Usam um descongestionante diferente, como a pseudoefedrina.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Estratégia de Venda</h3>
+                <p>Os principais atrativos do Descon em comparação ao Decongex são a segurança e a acessibilidade.</p>
+                <br>
+                <ul class="key-points">
+                    <li>
+                        <strong>INÍCIO DE AÇÃO RÁPIDA</strong>
+                        Início de ação a partir de **15 minutos**.
+                    </li>
+                    <li>
+                        <strong>MAIS SEGURO (Xarope/Gotas)</strong>
+                        Fórmula **livre de parabeno, corante e lactose**.
+                        <div class="argument" style="border-left: none; padding-left: 0; font-style: normal; margin-top: 8px;">
+                            A apresentação <strong>Gotas</strong> é também <strong>SEM AÇÚCAR</strong>.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>FÁCIL ADESÃO (Xarope/Gotas)</strong>
+                        O **sabor de uva** facilita a adesão dos pacientes ao tratamento.
+                    </li>
+                    <li>
+                        <strong>FÁCIL ADESÃO (Comprimidos)</strong>
+                        Diferenciais: **Comprimidos revestidos**, **Liberação prolongada** e **Posologia facilitada** (1 comprimido 2x/dia).
+                    </li>
+                    <li>
+                        <strong>ATRATIVO: ACESSIBILIDADE</strong>
+                        O preço do Descon é **15% inferior ao do Decongex**.
+                    </li>
+                    <li>
+                        <strong>FLEXIBILIDADE E SINERGIA</strong>
+                        É flexível e pode ser associado a outros medicamentos como antitérmicos, corticoides (nasais e orais) e solutions para lavagem nasal.
+                    </li>
+                    <li>
+                        <strong>FLUXOGRAMA DE ABORDAGEM (ESTRATÉGIA)</strong>
+                        A estratégia se baseia na pergunta-chave: "Prescreve Decongex ou outros antigripais líquidos associados?".
+                        <div class="argument">
+                            <strong>Se a resposta for SIM (prescreve Decongex):</strong><br>
+                            A estratégia é apresentar o Descon como **alternativa**.
+                            <br><br>
+                            <strong>Se a resposta for NÃO (não prescreve Decongex):</strong><br>
+                            A abordagem varia conforme a classe preferida pelo médico:
+                            <ul class="nested-list" style="padding-left: 20px; margin-top: 10px;">
+                                <li><strong>Anti-histamínicos 1ª Geração:</strong> Entender o motivo da escolha e, em seguida, **posicionar o Descon**.</li>
+                                <li><strong>Corticoides:</strong> Associar a prescrição ao PredSim.</li>
+                                <li><strong>Anti-histamínicos 2ª Geração:</strong> A estratégia é promover o Alektos Ped.</li>
+                                <li><strong>Tratamentos Naturais (Fitoterápicos):</strong> O foco é promover a lavagem nasal com Rinosoro.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="alivium-infantil">
+            <h2><span>👶</span> Alivium Portfólio Infantil (Ibuprofeno)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Portfólio pediátrico completo de Ibuprofeno para febre e dor, com 4 apresentações para diferentes necessidades: Gotas (100mg/mL e 50mg/mL), Suspensão Oral (30mg/mL) e Gota Concentrada (GC 200mg/mL).</p>
+                <p style="margin-top: 10px;">Uso adulto e pediátrico a partir de 6 meses.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Gotas 100mg/mL:** Frasco 20mL (Sabor Frutas).</li>
+                    <li>**Gotas 50mg/mL:** Frasco 30mL (Sabor Tutti Frutti).</li>
+                    <li>**Suspensão 30mg/mL:** Frasco 100mL + Seringa (Sabor Frutas).</li>
+                    <li>**GC Gotas 200mg/mL:** Frasco 20mL (Sabor Tutti Frutti).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **100mg/mL (Gotas 20mL):** ~ R$ 40,59 (Drogasil/Drogal)</li>
+                    <li><span>💧</span> **GC 200mg/mL (Gotas 20mL):** ~ R$ 62,39 (Drogasil)</li>
+                    <li><span>🍾</span> **30mg/mL (Suspensão 100mL):** ~ R$ 66,20 (Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>**100/50/30mg:** Febre e Dores leves a moderadas (gripes, resfriados, dor de garganta, dente, etc.).</li>
+                    <li>**GC 200mg:** Dose **Anti-inflamatória** (a partir de 20 mg/kg). Indicado para IVAs, Pós-operatório e Otite.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Dose Padrão:** 5 a 10mg/kg/dose.</li>
+                    <li>**100mg/mL (1 gota=10mg):** 1 gota/kg/dose, 3 a 4x ao dia (6-8h).</li>
+                    <li>**50mg/mL (1 gota=5mg):** 1 a 2 gotas/kg/dose, 3 a 4x ao dia (6-8h).</li>
+                    <li>**30mg/mL (Suspensão):** 1 a 7mL/dose (conforme bula), 3 a 4x ao dia (6-8h).</li>
+                    <li>**GC 200mg/mL:** Dosagem padrão de 1 gota/kg.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Concorrentes Principais:</strong></p>
+                <ul class="nested-list">
+                    <li>**Novalgina** (Gotas e Solução Oral - Dipirona).</li>
+                    <li>**Tylenol** (Gotas, Bebê e Criança Suspensão - Paracetamol).</li>
+                </ul>
+                <br>
+                <p><strong>Outros Concorrentes (Ibuprofeno):</strong></p>
+                <ul class="nested-list">
+                    <li>Doraliv Gotas (Aché).</li>
+                    <li>Dalsy Suspensão (Abbott).</li>
+                    <li>Genéricos e Similares.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO RÁPIDA E PROLONGADA</strong>
+                        Início de ação a partir de **15 minutos** e efeito prolongado por até **8 horas**.
+                        <div class="argument">
+                            **Argumento vs. Tylenol/Novalgina:** Concorrentes têm início de ação mais lento (30-60 min) e efeito mais curto (4-6 horas).
+                        </div>
+                    </li>
+                    <li>
+                        <strong>SUPERIORIDADE EM FEBRE ALTA</strong>
+                        Eficácia superior ao Paracetamol e Dipirona em **febres altas** (>38,5°C). Alívio mais rápido e prolongado vs Dipirona.
+                    </li>
+                    <li>
+                        <strong>EXCELENTE PERFIL DE SEGURANÇA</strong>
+                        **Sem corante e sem açúcar**. Menos reações alérgicas, menor toxicidade hepática (vs Paracetamol) e menor toxicidade geral (vs Dipirona).
+                    </li>
+                    <li>
+                        <strong>EXCLUSIVO: DOSE EXATA (vs. Genéricos)</strong>
+                        Alivium é o **único ibuprofeno** que oferece a dose exata recomendada em bula, com 97,9% de conformidade, muito superior aos concorrentes genéricos e similares.
+                    </li>
+                    <li>
+                        <strong>ADESÃO AO TRATAMENTO</strong>
+                        Único com 3 apresentações pediátricas. Sabor agradável (Frutas ou Tutti-frutti).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="alivium-adulto">
+            <h2><span>💊</span> Alivium Adulto (Cápsulas Líquidas)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Portfólio adulto (Ibuprofeno 400mg e 600mg) em **Cápsulas Líquidas** (ação em 10 min).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Cápsulas Líquidas 400mg:** Caixas com 3, 8, 10 ou 20 cápsulas.</li>
+                    <li>**Cápsulas Líquidas 600mg:** Caixa com 10 cápsulas (Venda Sob Prescrição).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Cáps. 400mg (8 cáps):** ~ R$ 23,99 (Drogasil)</li>
+                    <li><span>💊</span> **Cáps. 400mg (10 cáps):** ~ R$ 31,19 (Drogasil)</li>
+                    <li><span>💊</span> **Cáps. 400mg (20 cáps):** ~ R$ 52,99 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p><strong>Dores Gerais:</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li>Dor Muscular</li>
+                    <li>Dor nas Costas (Lombalgia)</li>
+                    <li>Dor de Cabeça (Cefaleia)</li>
+                </ul>
+                
+                <p><strong>Dores Agudas e Pós-operatórias:</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li>Pós-operatório</li>
+                    <li>(Odontologia, Ginecologia, Ortopedia, Traumatologia, Otorrinolaringologia)</li>
+                    <li>Dor de dente</li>
+                </ul>
+    
+                <p><strong>Indicações Específicas (IVAs e Cefaleia):</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li>Infecções de Vias Aéreas Superiores (IVAS)</li>
+                    <li>Amigdalites e Faringites</li>
+                    <li>Otites (incluindo Otite Aguda)</li>
+                    <li>Sinusites e Rinossinusites</li>
+                    <li>Dores associadas a gripes e resfriados</li>
+                </ul>
+                
+                <p><strong>Indicações de Especialidade:</strong></p>
+                <ul class="nested-list">
+                    <li>**Cefaleia e Enxaqueca:** Nível A de recomendação.</li>
+                    <li>**Dismenorreia (Cólica):** Recomendado pela FEBRASGO.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**400mg (Cápsula):** 1 cápsula, a cada 6 a 8 horas.</li>
+                    <li>**600mg (Cápsula):** 1 cápsula, 3 a 4 vezes ao dia (a cada 6-8h).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Concorrentes (Cápsulas Líquidas):</strong></p>
+                <ul class="nested-list">
+                    <li>**Advil 400mg** (Pfizer).</li>
+                    <li>**Buscofem 400mg** (Boehringer).</li>
+                    <li>Outros (Ibuflex, Ibupril, Ibuliv, Novalfem).</li>
+                </ul>
+                <br>
+                <p><strong>Concorrentes Gerais (Analgésicos em Comprimido):</strong></p>
+                <ul class="nested-list">
+                    <li>**Novalgina 500mg/1g** (Sanofi).</li>
+                    <li>**Tylenol 500mg/750mg** (Janssen).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>TECNOLOGIA CÁPSULA LÍQUIDA (AÇÃO EM 10 MIN)</strong>
+                        Início de ação em **10 minutos**. A **Tecnologia de Ultra Concentração de Ativos** proporciona:
+                        <ul class="nested-list">
+                            <li>Cápsulas menores para fácil deglutição.</li>
+                            <li>Forma farmacêutica preferida em pesquisas.</li>
+                            <li>Sem sabor residual.</li>
+                            <li>Mais segurança gastrointestinal.</li>
+                        </ul>
+                        <div class="argument">
+                            **Argumento vs. Tylenol/Novalgina:** Concorrentes em comprimidos têm início de ação mais lento (30 min).
+                        </div>
+                    </li>
+                    <li>
+                        <strong>AÇÃO PROLONGADA</strong>
+                        Efeito analgésico e antitérmico por até **8 horas**, garantindo menos tomadas diárias.
+                        <div class="argument">
+                            **Argumento vs. Tylenol/Novalgina:** Concorrentes têm efeito mais curto (4-6 horas), exigindo mais tomadas diárias.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>PERFIL DE SEGURANÇA SUPERIOR</strong>
+                        **Menor Risco Hepático** (vs Paracetamol/Tylenol) e **Menor Toxicidade Geral** (vs Dipirona/Novalgina). Mais segurança gastrointestinal.
+                    </li>
+                    <li>
+                        <strong>EXCLUSIVIDADE: ÚNICO 600MG LÍQUIDO</strong>
+                        Alivium 600mg é o **primeiro e único** Ibuprofeno 600mg em Cápsulas Líquidas do mercado (sem genérico ou similar).
+                    </li>
+                    <li>
+                        <strong>ARGUMENTO vs. ADVIL / BUSCOFEM</strong>
+                        Concorrentes diretos de cápsula líquida **não possuem a dose de 600mg** e **não têm visitação médica**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-tripla">
+            <h2><span>A3</span> Lisador (Tripla Associação)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>A eficácia da tripla associação em um único analgésico. Fórmula com Dipirona (Analgésico), Prometazina (Anti-histamínico) e Adifenina (Antiespasmódico).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>Cartucho com 16 e 24 comprimidos.</li>
+                    <li>Blíster com 4 e 8 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 46,14 (Drogasil)</li>
+                    <li><span>💊</span> **24 Comprimidos:** ~ R$ 60,39 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Dores moderadas a intensas, especialmente no **pós-operatório** (cesárea, histerectomia, mamoplastia).</li>
+                    <li>Manifestações dolorosas em geral: traumas, contusões, lombalgias, tendinites.</li>
+                    <li>Dor pélvica crônica, endometriose, episotomia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Adultos:** 1 a 2 comprimidos, de 6 em 6h.</li>
+                    <li>**Crianças (acima de 12 anos):** 1 comprimido, de 6 em 6h.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Concorrentes indiretos: Analgésicos potentes (ex: Tramadol, associações com codeína) ou AINEs para pós-operatório.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO TRIPLA "A3"</strong>
+                        **Analgésico** (Dipirona), **Anti-histamínico** (Prometazina para reduzir edema) e **Antiespasmódico** (Adifenina para relaxar musculatura lisa).
+                    </li>
+                    <li>
+                        <strong>POTENTE NO PÓS-OPERATÓRIO</strong>
+                        Fórmula potente na analgesia e no controle do edema e inchaço, ideal para dores pós-cirúrgicas.
+                    </li>
+                    <li>
+                        <strong>BAIXO RISCO GASTROINTESTINAL</strong>
+                        Apresenta baixo perfil de eventos adversos gastrointestinais, especialmente quando comparado aos AINEs.
+                    </li>
+                    <li>
+                        <strong>MARCA DE CONFIANÇA</strong>
+                        Uma associação tradicional e eficaz, prescrita há mais de 50 anos no Brasil.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-dip">
+            <h2><span>💧</span> Lisador Dip (Dipirona 1g)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>A potência de 1g de Dipirona Monoidratada, um dos mais potentes analgésicos não opioides, em versão mais acessível.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos:** Cartucho com 10 e 20 comprimidos (1g).</li>
+                    <li>**Gotas:** Frasco 20ml (500mg/mL).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **10 Comprimidos (1g):** ~ R$ 20,78 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20mL - 500mg/mL):** ~ R$ 27,49 (Drogasil/Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Alívio de dores em geral de qualquer intensidade, inclusive as mais fortes.</li>
+                    <li>Dores musculares, dores no corpo, lombalgias, traumas, entorses.</li>
+                    <li>Febre e dores de cabeça/enxaqueca.</li>
+                    <li>Dores de IVAS (otites, sinusites, amigdalites).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <p>Adultos e adolescentes (acima de 15 anos):</p>
+                <ul class="nested-list">
+                    <li>**Comprimidos (1g):** ½ a 1 comprimido, até 4x ao dia.</li>
+                    <li>**Gotas (500mg/mL):** 20 a 40 gotas, até 4x ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Novalgina 1g (Sanofi)</li>
+                    <li>Anador 1g (Boehringer)</li>
+                    <li>Genéricos de Dipirona 1g</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>O MAIS FORTE ANALGÉSICO NÃO OPIOIDE</strong>
+                        Apresenta a potência da dose de 1g de dipirona, eficaz em dores intensas.
+                    </li>
+                    <li>
+                        <strong>POTÊNCIA ANALGÉSICA</strong>
+                        Indicado em três dos quatro degraus da escala da dor, cobrindo de dores leves a fortes.
+                    </li>
+                    <li>
+                        <strong>PERFIL DE SEGURANÇA</strong>
+                        Seguro para associação com outros fármacos e pode ser utilizado no 2º trimestre da gestação (sob orientação).
+                    </li>
+                    <li>
+                        <strong>MAIS ACESSÍVEL</strong>
+                        Oferece a potência da dipirona 1g com um custo mais acessível para o paciente em comparação aos concorrentes de marca.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-colica">
+            <h2><span>🌀</span> Lisador Cólica</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Dupla ação contra cólica e dor. Associa Dipirona (250mg) e Butilbrometo de Escopolamina (10mg), a dose de escopolamina que dispensa outras associações antiespasmódicas.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos Revestidos:** Caixa com 20 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **20 Comprimidos:** ~ R$ 19,59 - R$ 25,83 (Drogal/Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p>Eficaz no alívio de dores abdominais e cólicas de diferentes etiologias:</p>
+                <ul class="nested-list">
+                    <li>Cólicas gastrointestinais.</li>
+                    <li>Cólicas renais e biliares.</li>
+                    <li>Dismenorreia (cólica menstrual).</li>
+                    <li>Dor pós-colocação de DIU.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Uso Adulto:** 1 a 2 comprimidos, até 4x ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Tropinal (comparado direto nos materiais)</li>
+                    <li>Buscofem (Ibuprofeno 400mg, focado em cólica)</li>
+                    <li>Buscopan Composto (similar)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO SINÉRGICA 2 EM 1</strong>
+                        Combina a ação **Analgésica** da Dipirona com a ação **Antiespasmódica** da Escopolamina, tratando a dor e a causa (espasmo).
+                    </li>
+                    <li>
+                        <strong>DOSE EFICAZ DE ESCOPOLAMINA</strong>
+                        A dose de 10mg é comprovadamente eficaz e segura, dispensando a necessidade de outras associações antiespasmódicas.
+                    </li>
+                    <li>
+                        <strong>MAIS ACESSÍVEL</strong>
+                        Posicionamento de preço estratégico, sendo **10% mais barato** que o principal concorrente (Tropinal).
+                    </li>
+                    <li>
+                        <strong>CONFIANÇA CIENTÍFICA</strong>
+                        A Escopolamina é o antiespasmódico com o maior número de estudos científicos publicados.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="lisador-muscular">
+            <h2><span>🏃</span> Lisador Muscular (Lançamento)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Potente relaxante muscular com dupla ação analgésica. Associação de Dipirona (600mg), Citrato de Orfenadrina (70mg) e Cafeína (100mg).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos Revestidos:** Caixas com 6 ou 16 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 24,09 (Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p>Alívio da dor associada a contraturas musculares, incluindo:</p>
+                <ul class="nested-list">
+                    <li>Lombalgias (dor lombar) e Cervicalgias (dor no pescoço).</li>
+                    <li>Lesões musculares (entorses, distensões, contusões).</li>
+                    <li>Cefaleia Tensional.</li>
+                    <li>Fibromialgia, Bruxismo/DTM, Câimbras.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Uso Adulto e Pediátrico (> 12 anos):** 1 comprimido, 3 a 4 vezes ao dia.</li>
+                    <li>Início de ação a partir de 30 minutos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Mesma Fórmula (Doses Diferentes):</strong></p>
+                <ul class="nested-list">
+                    <li>Dorflex / Dorflex Max (Sanofi)</li>
+                    <li>Neosaldina Muscular (Mantecorp)</li>
+                    <li>Nevralgex, Miorrelax, Doricin, Ana-Flex</li>
+                </ul>
+                <br>
+                <p><strong>Outros Relaxantes/Associações:</strong></p>
+                <ul class="nested-list">
+                    <li>Miosan / Miosan CAF (Apsen - Ciclobenzaprina)</li>
+                    <li>Torsilax / Tandrilax (AINE + Relaxante)</li>
+                    <li>Dolamin Flex (Ciclobenzaprina + Lisina)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>RELAXANTE COM POTÊNCIA ANALGÉSICA</strong>
+                        Associação tripla que oferece +40% de aumento na eficácia analgésica.
+                    </li>
+                    <li>
+                        <strong>DOSE POTENTE (vs. Dorflex)</strong>
+                        Fórmula com o dobro da dose dos principais ativos do concorrente Dorflex: **Dipirona 600mg** (vs 300mg), **Orfenadrina 70mg** (vs 35mg) e **Cafeína 100mg** (vs 50mg).
+                    </li>
+                    <li>
+                        <strong>SEM AINEs (vs. Torsilax)</strong>
+                        Fórmula livre de anti-inflamatórios não esteroidais (como o Diclofenaco).
+                        <div class="argument">
+                            **Argumento:** Permite ao médico ter liberdade para prescrever um AINE de sua escolha (ex: Maxsulid) em associação, se e quando achar necessário.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>AÇÃO TRIPLA SINÉRGICA</strong>
+                        **Dipirona** (Analgésico potente), **Orfenadrina** (Relaxante muscular de ação central) e **Cafeína** (Potencializa a analgesia).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="price-summary" style="display: none;">
+            <h2><span>💰</span> Resumo de Preços Sugeridos</h2>
+            
+            <div class="card-section">
+                <h3><span>💪</span> Addera + Muscular</h3>
+                <ul class="price-list">
+                    <li><span>🛍️</span> **Pó (30 sachês):** ~ R$ 295,50 (Drogasil)</li>
+                    <li><span>💊</span> **Comprimidos (60 cpr):** ~ R$ 295,50 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🦴</span> Addera Cal</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **1.000 UI (30 cpr):** ~ R$ 83,66 (Drogasil)</li>
+                    <li><span>💊</span> **2.000 UI (30 cpr):** ~ R$ 92,30 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>☀️</span> Addera D3</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **7.000 UI (30 cáps):** ~ R$ 138,54 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌬️</span> Descon</h3>
+                <ul class="price-list">
+                    <li><span>🍾</span> **Xarope (120ml):** ~ R$ 21,73 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20ml):** ~ R$ 16,39 (Drogal)</li>
+                    <li><span>💊</span> **Comprimidos (12 cpr):** ~ R$ 27,33 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>👶</span> Alivium Infantil</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **100mg/mL (Gotas 20mL):** ~ R$ 40,59 (Drogasil/Drogal)</li>
+                    <li><span>💧</span> **GC 200mg/mL (Gotas 20mL):** ~ R$ 62,39 (Drogasil)</li>
+                    <li><span>🍾</span> **30mg/mL (Suspensão 100mL):** ~ R$ 66,20 (Drogal)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💊</span> Alivium Adulto (Cáps. Líquidas)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **400mg (8 cáps):** ~ R$ 23,99 (Drogasil)</li>
+                    <li><span>💊</span> **400mg (10 cáps):** ~ R$ 31,19 (Drogasil)</li>
+                    <li><span>💊</span> **400mg (20 cáps):** ~ R$ 52,99 (Drogasil)</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>A3</span> Lisador (Tripla)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 46,14 (Drogasil)</li>
+                    <li><span>💊</span> **24 Comprimidos:** ~ R$ 60,39 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💧</span> Lisador Dip (1g)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **10 Comprimidos (1g):** ~ R$ 20,78 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20mL - 500mg/mL):** ~ R$ 27,49 (Drogasil/Drogal)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌀</span> Lisador Cólica</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **20 Comprimidos:** ~ R$ 19,59 - R$ 25,83 (Drogal/Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🏃</span> Lisador Muscular</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 24,09 (Drogal)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                 <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        /**
+         * (JAVASCRIPT ATUALIZADO)
+         * Função showProduct agora inclui animações de fade-out e fade-in
+         * e trata a nova aba "price-summary" e os novos cards de produto.
+         */
+        function showProduct(productId) {
+            const main = document.querySelector('main');
+            // Seletores atualizados
+            const allCards = document.querySelectorAll('.product-card'); // Inclui #price-summary
+            const allProductCards = document.querySelectorAll('.product-card:not(#price-summary)'); // Só produtos
+            const priceCard = document.getElementById('price-summary');
+            
+            // 1. Remove a classe 'active' de todos os links da nav
+            const navLinks = document.querySelectorAll('#product-nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // 2. Adiciona 'active' ao link clicado
+            const activeLink = document.querySelector(`#product-nav a[data-id="${productId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // 3. Inicia o 'fade-out' dos cards que estão visíveis
+            allCards.forEach(card => {
+                if (card.style.display !== 'none' && !card.classList.contains('fading-out')) {
+                    card.classList.add('fading-out');
+                }
+            });
+
+            // 4. Aguarda a animação de fade-out (300ms) terminar
+            setTimeout(() => {
+                // 5. Esconde todos os cards e reseta as classes de animação
+                allCards.forEach(card => {
+                    card.style.display = 'none';
+                    card.classList.remove('fading-out');
+                    card.classList.remove('fading-in'); 
+                    card.style.animationDelay = '';
+                });
+
+                // 6. (LÓGICA ATUALIZADA) Mostra os cards corretos
+                
+                if (productId === 'price') {
+                    // --- MOSTRA O CARD DE PREÇO ---
+                    main.style.display = 'block';
+                    if (priceCard) {
+                        priceCard.style.display = 'flex';
+                        priceCard.classList.add('fading-in');
+                    }
+                    
+                } else if (productId === 'all') {
+                    // --- MOSTRA TODOS OS PRODUTOS ---
+                    main.style.display = 'grid';
+                    allProductCards.forEach((card, index) => { // Usa allProductCards
+                        card.style.display = 'flex';
+                        card.classList.add('fading-in');
+                        card.style.animationDelay = `${index * 0.05}s`;
+                    });
+                    
+                } else {
+                    // --- MOSTRA UM PRODUTO ESPECÍFICO ---
+                    main.style.display = 'block';
+                    const selectedCard = document.getElementById(productId);
+                    if (selectedCard) {
+                        selectedCard.style.display = 'flex';
+                        selectedCard.classList.add('fading-in');
+                    }
+                }
+            }, 300); // Deve corresponder à transição de opacidade no CSS
+        }
+    </script>
+
+</body>
+</html>
